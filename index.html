@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>🍃 Calculadora de Emissão de CO₂</title>
+	<link rel="stylesheet" href="css/style.css">
+	<meta name="description" content="Calculadora de emissões de CO2 para trajetos e consumo energético - ferramenta educativa.">
+</head>
+<body>
+	<header class="header">
+		<div class="header__inner">
+			<h1 class="header__title">🍃 Calculadora de Emissão de CO₂</h1>
+			<p class="header__subtitle">Estime rapidamente as emissões de CO₂ de trajetos e atividades para apoiar decisões mais sustentáveis.</p>
+		</div>
+	</header>
+
+	<main class="main">
+		<section class="main__content">
+			<form id="calculator-form" class="form form--calculator" aria-labelledby="calculator-title">
+				<h2 id="calculator-title" class="form__title">Simule sua viagem</h2>
+
+				<div class="form__group form__group--origin">
+					<label for="origin" class="form__label">Origem</label>
+					<input id="origin" name="origin" list="cities-list" class="form__input" type="text" placeholder="Digite ou escolha a cidade">
+					<datalist id="cities-list">
+						<!-- Populado via JavaScript -->
+					</datalist>
+				</div>
+
+				<div class="form__group form__group--destination">
+					<label for="destination" class="form__label">Destino</label>
+					<input id="destination" name="destination" list="cities-list" class="form__input" type="text" placeholder="Digite ou escolha a cidade">
+				</div>
+
+				<div class="form__group form__group--distance">
+					<label for="distance" class="form__label">Distância (km)</label>
+					<input id="distance" name="distance" class="form__input form__input--number" type="number" readonly aria-readonly="true" placeholder="—">
+					<p class="form__help">A distância será preenchida automaticamente</p>
+					<div class="form__checkbox">
+						<input type="checkbox" id="manual-distance" name="manual-distance" class="form__checkbox-input">
+						<label for="manual-distance" class="form__checkbox-label">Inserir distância manualmente</label>
+					</div>
+				</div>
+
+				<fieldset class="form__group form__group--transport" aria-label="Modo de transporte">
+					<legend class="form__label">Modo de transporte</legend>
+					<div class="transport transport--grid">
+						<label class="transport__option">
+							<input type="radio" name="transport" value="bicycle" class="transport__input">
+							<span class="transport__icon">🚲</span>
+							<span class="transport__text">Bicicleta</span>
+						</label>
+
+						<label class="transport__option transport__option--checked">
+							<input type="radio" name="transport" value="car" checked class="transport__input">
+							<span class="transport__icon">🚗</span>
+							<span class="transport__text">Carro</span>
+						</label>
+
+						<label class="transport__option">
+							<input type="radio" name="transport" value="bus" class="transport__input">
+							<span class="transport__icon">🚌</span>
+							<span class="transport__text">Ônibus</span>
+						</label>
+
+						<label class="transport__option">
+							<input type="radio" name="transport" value="truck" class="transport__input">
+							<span class="transport__icon">🚚</span>
+							<span class="transport__text">Caminhão</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<div class="form__group">
+					<button type="submit" class="button button--primary">Calcular Emissão</button>
+				</div>
+			</form>
+
+			<section id="results" class="section section--results hidden" aria-live="polite">
+				<div id="results-content"></div>
+			</section>
+
+			<section id="comparison" class="section section--comparison hidden">
+				<div id="comparison-content"></div>
+			</section>
+
+			<section id="carbon-credits" class="section section--credits hidden">
+				<div id="carbon-credits-content"></div>
+			</section>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<div class="footer__inner">Desenvolvido para o Desafio de Projeto para a DIO | Projeto GitHub Copilot do Lucas (Dr4c0) de Deus</div>
+	</footer>
+
+	<script src="js/config.js"></script>
+	<script src="js/routes-data.js"></script>
+	<script src="js/calculator.js"></script>
+	<script src="js/ui.js"></script>
+	<script src="js/app.js"></script>
+</body>
+</html>
