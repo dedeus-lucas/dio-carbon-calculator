@@ -2,6 +2,8 @@
 
 > **Desafio de Código | DIO - Digital Innovation One | Bootcamp GitHub Copilot - Código na Prática**
 
+Demo: https://dedeus-lucas.github.io/dio-carbon-calculator/
+
 Uma aplicação web interativa e responsiva para calcular e comparar emissões de carbono (CO₂) em trajetos brasileiros, com foco em educação ambiental e conscientização sobre impacto sustentável.
 
 ## 📌 Sobre o Desafio
